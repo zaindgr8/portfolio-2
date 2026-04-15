@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Work - Devmate Solutions</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg:#0B0D11; --surface:#131620; --surface2:#1C1F2B; --border:#252933;
+  --accent:#C96442; --accent-glow:rgba(201,100,66,0.12);
+  --text:#F2EEE9; --text-muted:#7A7E8C; --text-subtle:#3A3D4A;
+  --font:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;
+}
+html,body{width:100%;height:100%;background:var(--bg);font-family:var(--font);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;}
+#deck{width:100vw;height:100vh;position:relative;overflow:hidden;}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6vh 8vw;opacity:0;transform:translateY(20px);transition:opacity .38s cubic-bezier(.4,0,.2,1),transform .38s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:1;}
+.slide.active{opacity:1;transform:translateY(0);pointer-events:all;z-index:2;}
+.slide.out{opacity:0;transform:translateY(-20px);}
+#counter{position:fixed;top:28px;right:72px;font-size:12px;font-weight:500;letter-spacing:.06em;color:var(--text-subtle);z-index:100;}
+#counter b{color:var(--text-muted);font-weight:600;}
+#nav-dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:100;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--text-subtle);cursor:pointer;transition:background .2s,transform .2s;}
+.dot:hover{background:var(--text-muted);}
+.dot.on{background:var(--accent);transform:scale(1.35);}
+#hint{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--text-subtle);letter-spacing:.07em;z-index:100;user-select:none;}
+.glow{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0;}
+.glow-a{width:700px;height:700px;background:rgba(201,100,66,.035);top:-250px;right:-200px;}
+.glow-b{width:500px;height:500px;background:rgba(201,100,66,.025);bottom:-200px;left:-150px;}
+.eyebrow{font-size:clamp(9px,1vw,12px);font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;}
+.hl{color:var(--accent);font-style:normal;}
+.l-statement{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:860px;}
+.l-statement .big{font-size:clamp(52px,8.5vw,108px);font-weight:800;line-height:1.0;letter-spacing:-3px;margin-bottom:28px;}
+.l-statement .sub{font-size:clamp(15px,1.7vw,22px);font-style:italic;color:var(--text-muted);line-height:1.6;margin-bottom:32px;max-width:600px;}
+.rule{width:44px;height:2px;background:var(--accent);margin:0 auto 28px;}
+.byline{font-size:clamp(10px,1vw,12px);font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--text-subtle);}
+.l-section{display:flex;flex-direction:column;align-items:flex-start;width:100%;max-width:1060px;}
+.l-section .big{font-size:clamp(36px,5.8vw,72px);font-weight:800;line-height:1.06;letter-spacing:-2px;margin-bottom:36px;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 26px;}
+.card.hi{border-color:var(--accent);box-shadow:inset 0 0 50px var(--accent-glow);}
+.c-label{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.c-title{font-size:clamp(14px,1.6vw,18px);font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.25;}
+.c-body{font-size:clamp(11px,1.2vw,14px);color:var(--text-muted);line-height:1.55;}
+.l-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1060px;width:100%;align-items:center;}
+.l-split .big{font-size:clamp(34px,5vw,62px);font-weight:800;line-height:1.06;letter-spacing:-1.5px;margin-bottom:18px;}
+.l-split .desc{font-size:clamp(13px,1.45vw,17px);color:var(--text-muted);line-height:1.65;}
+.feat-list{display:flex;flex-direction:column;gap:10px;}
+.feat{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;}
+.fdot{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:5px;flex-shrink:0;}
+.ft{font-size:clamp(13px,1.4vw,16px);font-weight:600;color:var(--text);line-height:1.35;}
+.fs{font-size:clamp(10px,1.1vw,13px);color:var(--text-muted);margin-top:3px;line-height:1.4;}
+a.link-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--accent);border-radius:8px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.04em;margin-top:12px;transition:opacity .2s;}
+a.link-btn:hover{opacity:.85;}
+a.link-btn svg{width:14px;height:14px;fill:currentColor;}
+.link-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+</style>
+</head>
+<body>
+<div id="deck">
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div id="counter"><b>01</b> / 1</div>
+  <div id="nav-dots"></div>
+  <div id="hint">left/right arrows to navigate, F for fullscreen</div>
+
+  <!-- SLIDE 1: TITLE -->
+  <!-- <div class="slide active">
+    <div class="l-statement">
+      <div class="eyebrow">PORTFOLIO · CASE STUDIES</div>
+      <h1 class="big">Our <em class="hl">Work</em></h1>
+      <p class="sub">AI automation, SaaS platforms, and government-grade solutions — built and delivered by Devmate Solutions since 2019.</p>
+      <div class="rule"></div>
+      <div class="byline">devmatesolutions.com</div>
+    </div>
+  </div> -->
+
+  <!-- SLIDE 2: HOOK -->
+  <!-- <div class="slide">
+    <div class="l-statement">
+      <div class="eyebrow">WHO WE ARE</div>
+      <h1 class="big">We Build <em class="hl">AI-First</em><br>Solutions</h1>
+      <p class="sub">From conversational AI call agents to drone-powered IoT systems — we've shipped production-grade technology for startups, enterprises, and governments.</p>
+      <div class="rule"></div>
+      <div class="byline">Software · AI · Digital Marketing</div>
+    </div>
+  </div> -->
+
+  <!-- SLIDE 3: AI CALL ASSISTANT — OVERVIEW -->
+  <div class="slide active">
+    <div class="l-section">
+      <div class="eyebrow">PROJECT 01 · AI CALL ASSISTANT</div>
+      <h2 class="big">AI Voice Agents for<br>US <em class="hl">Hospitality</em> & Healthcare</h2>
+      <div class="grid">
+        <div class="card hi">
+          <div class="c-label">Client</div>
+          <div class="c-title">Stablegold Hospitality</div>
+          <div class="c-body">AI call assistant for a 10+ property hotel chain across Atlanta, Macon, Wichita and more. Handles reservations, guest inquiries, and routing 24/7.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Client</div>
+          <div class="c-title">Nomad Dental Clinic</div>
+          <div class="c-body">Dental clinic in Atlanta, USA. AI agent handles appointment scheduling, patient FAQs, and after-hours call coverage automatically.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Platform</div>
+          <div class="c-title">Procope AI — Client Portal</div>
+          <div class="c-body">Built a centralized automation hub where clients track call volumes, monitor AI performance, and measure ROI in real time.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Capabilities</div>
+          <div class="c-title">End-to-End Automation</div>
+          <div class="c-body">Call handling, appointment booking, data entry elimination, GDPR-compliant, deployed in days with zero technical overhead for clients.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: AI CALL ASSISTANT — DEMO LINKS -->
+  <div class="slide">
+    <div class="l-split">
+      <div>
+        <div class="eyebrow">PROJECT 01 · LIVE DEMOS</div>
+        <h2 class="big">Hear the AI<br>in <em class="hl">Action</em></h2>
+        <p class="desc">Real call recordings showing our AI agents handling hotel reservations and dental appointment bookings — natural, human-like conversations.</p>
+        <div class="link-row">
+          <a class="link-btn" href="https://www.procope.ai/" target="_blank">🌐 Procope AI Portal</a>
+        </div>
+      </div>
+      <div class="feat-list">
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Hotel Demo — Stablegold</div>
+            <div class="fs">AI handles a guest reservation call for a hotel chain with 10+ locations across the US.</div>
+            <a class="link-btn" href="https://www.instagram.com/p/DKuODzVNdCj/" target="_blank">▶ Listen</a>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Dental Clinic Demo — Nomad</div>
+            <div class="fs">AI books dental appointments, answers patient questions, handles rescheduling seamlessly.</div>
+            <a class="link-btn" href="https://www.instagram.com/p/DKuOPYot2af/" target="_blank">▶ Listen</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: GOVERNMENT PROJECT -->
+  <div class="slide">
+    <div class="l-section">
+      <div class="eyebrow">PROJECT 02 · GOVERNMENT OF PAKISTAN</div>
+      <h2 class="big">AI & IoT Drone<br><em class="hl">Infrastructure</em> System</h2>
+      <div class="grid">
+        <div class="card hi">
+          <div class="c-label">Scope</div>
+          <div class="c-title">Government-Grade AI + Drones</div>
+          <div class="c-body">Delivered an AI-powered drone surveillance and monitoring system for the Government of Pakistan — combining IoT sensors, real-time data feeds, and intelligent analytics.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">AI Layer</div>
+          <div class="c-title">Computer Vision & Analytics</div>
+          <div class="c-body">AI models process drone footage in real-time — object detection, anomaly identification, and automated reporting for infrastructure and security monitoring.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">IoT Integration</div>
+          <div class="c-title">Sensor-Driven Data Pipeline</div>
+          <div class="c-body">IoT sensors on drones stream telemetry, environmental, and visual data to a central command dashboard for live decision-making.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Documentation</div>
+          <div class="c-title">Full Project Report</div>
+          <div class="c-body">Complete case study with architecture, methodology, and outcomes documented for government review and audit compliance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: GOVERNMENT PROJECT — DETAILS + LINK -->
+  <div class="slide">
+    <div class="l-split">
+      <div>
+        <div class="eyebrow">PROJECT 02 · AI + IOT + DRONES</div>
+        <h2 class="big">How We<br><em class="hl">Built</em> It</h2>
+        <p class="desc">Our team integrated AI computer vision models with IoT-equipped drones for autonomous data collection, real-time analysis, and actionable intelligence at government scale.</p>
+        <a class="link-btn" href="https://drive.google.com/file/d/1T9LPN8v8DHWp_3l20Qy3XprNJNqRldWO/view?usp=sharing" target="_blank">📄 View Full Project Report (PDF)</a>
+      </div>
+      <div class="feat-list">
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">AI-Powered Drone Fleet</div>
+            <div class="fs">Autonomous drone operations with onboard AI processing for surveillance and infrastructure inspection.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Real-Time IoT Dashboard</div>
+            <div class="fs">Live sensor data from drone fleet — GPS, altitude, camera feeds, environmental metrics streamed to command center.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Anomaly Detection Engine</div>
+            <div class="fs">ML models detect infrastructure issues, security threats, and environmental changes automatically from aerial data.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Government Compliance</div>
+            <div class="fs">Built to meet government security standards with encrypted data transmission and audit-ready documentation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: SAAS PLATFORM 1 — TrueEarsAI -->
+  <div class="slide">
+    <div class="l-split">
+      <div>
+        <div class="eyebrow">PROJECT 03 · SAAS PLATFORM</div>
+        <h2 class="big">TrueEars <em class="hl">AI</em></h2>
+        <p class="desc">A SaaS platform where users command AI to operate their entire system — from task execution to workflow automation, all through natural language.</p>
+        <a class="link-btn" href="https://www.trueearsai.com/" target="_blank">🌐 Visit TrueEarsAI.com</a>
+      </div>
+      <div class="feat-list">
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">AI System Control</div>
+            <div class="fs">Users give natural language commands and AI executes system operations — no manual navigation required.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Full-Stack SaaS Build</div>
+            <div class="fs">Designed, developed, and deployed end-to-end — frontend, backend, AI integration, and cloud infrastructure.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="fdot"></div>
+          <div>
+            <div class="ft">Scalable Architecture</div>
+            <div class="fs">Built for growth with modular design, API-first approach, and enterprise-ready security.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: SAAS PLATFORM 2 — TalkifAI -->
+  <div class="slide">
+    <div class="l-section">
+      <div class="eyebrow">PROJECT 04 · SAAS PLATFORM</div>
+      <h2 class="big">Talkif<em class="hl">AI</em></h2>
+      <div class="grid">
+        <div class="card hi">
+          <div class="c-label">Platform</div>
+          <div class="c-title">AI Call Agent Builder</div>
+          <div class="c-body">A SaaS platform that lets any business integrate an AI call assistant in just a few minutes — no code, no complexity, instant deployment.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Scale</div>
+          <div class="c-title">500+ Active Businesses</div>
+          <div class="c-body">Over 1 million calls processed with 99.9% uptime. Trusted by businesses across multiple industries and geographies.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Features</div>
+          <div class="c-title">Multi-Channel · 90+ Languages</div>
+          <div class="c-body">Phone, email, and chat from one unified platform. Supports 90+ languages and 360+ accents with 8 voice personalities.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Link</div>
+          <div class="c-title">See It Live</div>
+          <div class="c-body" style="margin-bottom:8px;">Drag-and-drop customization, real-time analytics dashboard, and custom telephony integration.</div>
+          <a class="link-btn" href="https://www.talkifai.dev/" target="_blank">🌐 Visit TalkifAI.dev</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: WHY DEVMATE -->
+  <!-- <div class="slide">
+    <div class="l-section">
+      <div class="eyebrow">WHY DEVMATE SOLUTIONS</div>
+      <h2 class="big">What Sets Us<br><em class="hl">Apart</em></h2>
+      <div class="grid">
+        <div class="card hi">
+          <div class="c-label">Since 2019</div>
+          <div class="c-title">6+ Years of Delivery</div>
+          <div class="c-body">Proven track record across AI, SaaS, IoT, mobile apps, CRM systems, and full-scale digital marketing campaigns.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Global Reach</div>
+          <div class="c-title">US · UK · UAE · Pakistan</div>
+          <div class="c-body">Clients across the US, UK, UAE, and Europe. We operate globally with dedicated teams and 24/7 communication.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Full Stack</div>
+          <div class="c-title">End-to-End Capability</div>
+          <div class="c-body">Branding, web development, mobile apps, AI automation, lead generation, social media — all under one roof.</div>
+        </div>
+        <div class="card">
+          <div class="c-label">Results</div>
+          <div class="c-title">Shipped to Production</div>
+          <div class="c-body">Every project in this deck is live in production — serving real users, processing real data, generating real revenue.</div>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- SLIDE 10: CLOSING -->
+  <!-- <div class="slide">
+    <div class="l-statement">
+      <div class="eyebrow">LET'S BUILD TOGETHER</div>
+      <h1 class="big">Ready to<br><em class="hl">Start</em>?</h1>
+      <p class="sub">Let's talk about how Devmate Solutions can bring the same level of execution, innovation, and results to your project.</p>
+      <div class="rule"></div>
+      <div class="byline">devmatesolutions.com</div>
+    </div>
+  </div> -->
+
+</div>
+<script>
+(function(){
+  const slides=Array.from(document.querySelectorAll('.slide'));
+  const total=slides.length;
+  let cur=0;
+  const dotsEl=document.getElementById('nav-dots');
+  slides.forEach((_,i)=>{const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.addEventListener('click',()=>go(i));dotsEl.appendChild(d);});
+  function updateUI(){const n=String(cur+1).padStart(2,'0');document.getElementById('counter').innerHTML='<b>'+n+'</b> / '+total;dotsEl.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));}
+  function go(n){if(n===cur)return;slides[cur].classList.add('out');slides[cur].classList.remove('active');setTimeout(()=>slides[n].classList.remove('out'),380);cur=Math.max(0,Math.min(total-1,n));slides[cur].classList.add('active');updateUI();}
+  function next(){if(cur<total-1)go(cur+1);}
+  function prev(){if(cur>0)go(cur-1);}
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')next();if(e.key==='ArrowLeft'||e.key==='ArrowUp')prev();if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();});
+  let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const dx=tx-e.changedTouches[0].clientX;if(Math.abs(dx)>40)dx>0?next():prev();},{passive:true});
+  updateUI();
+})();
+</script>
+</body>
+</html>
